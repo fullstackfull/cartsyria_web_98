@@ -16,6 +16,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string|null $organization_id
  * @property int|null $generate_limit
  * @property int|null $image_upload_limit
+ * @property int|null $customer_generate_limit
+ * @property int|null $customer_image_upload_limit
+ * @property string|null $model
+ * @property float|string|null $temperature
  * @property array|string|null $settings
  * @property int $status
  * @property Carbon|null $created_at
@@ -44,7 +48,13 @@ class AISetting extends Model
         'organization_id',
         'generate_limit',
         'image_upload_limit',
+        'customer_generate_limit',
+        'customer_image_upload_limit',
+        'model',
+        'temperature',
         'settings',
         'status',
     ];
+
+    protected $casts = ['temperature' => 'float'];
 }

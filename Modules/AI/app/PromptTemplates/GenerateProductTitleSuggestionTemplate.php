@@ -10,18 +10,15 @@ class GenerateProductTitleSuggestionTemplate implements PromptTemplateInterface
     public function build(mixed $context = null, ?string $langCode = null, ?string $description = null, ?array $options = null): string
     {
         $langCode = strtoupper($langCode);
-        $keywordsText = $context;
-        if (is_array($context)) {
-            $keywordsText = implode(' ', $context);
-        }
+        $keywordsText = is_array($context) ? implode(', ', $context) : $context;
         return <<<PROMPT
                You are an advanced e-commerce product analyst.
 
-               Using the keywords "{$keywordsText}", generate 4 professional, clean, and concise product titles for online stores.
+               Using these keywords: "{$keywordsText}", generate 4 professional, clean, and concise product titles for online stores.
 
                CRITICAL INSTRUCTIONS:
                - The output must be 100% in {$langCode}.
-               - Titles must use the keywords naturally.
+               - Each title should naturally incorporate the relevant keywords; combine multiple keywords where it makes sense.
                - Keep them short (35–70 characters), clear, and ready for listings.
                - Return exactly 4 titles in **plain JSON** format as shown below (do not include ```json``` or any extra markdown):
 
