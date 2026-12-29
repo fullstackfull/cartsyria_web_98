@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        if (Schema::hasColumn('sellers', 'cm_firebase_token_web')) {
+            return;
+        }
+
+        Schema::table('sellers', function (Blueprint $table) {
+            $table->string('cm_firebase_token_web')->nullable()->after('cm_firebase_token');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('sellers', function (Blueprint $table) {
+            $table->dropColumn('cm_firebase_token_web');
+        });
+    }
+};
