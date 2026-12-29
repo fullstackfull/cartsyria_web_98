@@ -179,7 +179,8 @@ class CalculateTaxService
                 $dataType = self::getClassNames($taxType === 'product_wise' ? 'campaign_product' : 'category');
             }
             $dataId = $taxType === 'product_wise' ? $product['id'] : $product['category_id'];
-            $taxVatIds = Taxable::where('taxable_type', $dataType)
+            $taxVatIds = Taxable::where('tax_for', 'tax_for_orders')
+                ->where('taxable_type', $dataType)
                 ->where('taxable_id', $dataId)
                 ->where('system_tax_setup_id', $systemTaxVat->id)
                 ->pluck('tax_id')
@@ -210,7 +211,8 @@ class CalculateTaxService
             foreach ($addonIds as $addon) {
 
                 $addonDataId = $taxType === 'product_wise' ? $addon['addon_id'] : $addon['category_id'];
-                $addonTaxVatIds = Taxable::where('taxable_type', $addonDataType)
+                $addonTaxVatIds = Taxable::where('tax_for', 'tax_for_orders')
+                    ->where('taxable_type', $addonDataType)
                     ->where('taxable_id', $addonDataId)
                     ->where('system_tax_setup_id', $systemTaxVat->id)
                     ->pluck('tax_id')
@@ -272,6 +274,7 @@ class CalculateTaxService
                 $orderTaxData->taxable_type = $data_type;
                 $orderTaxData->store_id = $storeId;
                 $orderTaxData->quantity = $quantity;
+                $orderTaxData->tax_for = 'tax_for_orders';
                 $orderTaxData->save();
                 $orderTaxIds[] = $orderTaxData->id;
             }

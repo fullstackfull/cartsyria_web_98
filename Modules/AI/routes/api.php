@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Modules\AI\app\Http\Controllers\API\V3\AIAuctionProductController;
 use Modules\AI\app\Http\Controllers\API\V3\AIProductController;
 
 /*
@@ -50,3 +51,19 @@ Route::group(['prefix' => 'v3/seller', 'as' => 'v3/seller.', 'middleware' => ['a
     });
 });
 
+Route::group(['prefix' => 'v1', 'middleware' => ['api_lang']], function () {
+    Route::group(['prefix' => 'customer', 'as' => 'v1/customer.', 'middleware' => ['auth:api']], function () {
+        Route::group(['prefix' => 'auction/product', 'as' => 'auction.product.'], function () {
+            Route::post('title-auto-fill', [AIAuctionProductController::class, 'titleAutoFill'])->name('title-auto-fill');
+            Route::post('description-auto-fill', [AIAuctionProductController::class, 'descriptionAutoFill'])->name('description-auto-fill');
+            Route::post('general-setup-auto-fill', [AIAuctionProductController::class, 'generalSetupAutoFill'])->name('general-setup-auto-fill');
+            Route::post('shipping-policy-auto-fill', [AIAuctionProductController::class, 'shippingPolicyAutoFill'])->name('shipping-policy-auto-fill');
+            Route::post('auction-info-auto-fill', [AIAuctionProductController::class, 'auctionInfoAutoFill'])->name('auction-info-auto-fill');
+            Route::post('seo-section-auto-fill', [AIAuctionProductController::class, 'seoSectionAutoFill'])->name('seo-section-auto-fill');
+            Route::post('analyze-image-auto-fill', [AIAuctionProductController::class, 'generateTitleFromImages'])->name('analyze-image-auto-fill');
+            Route::post('generate-title-suggestions', [AIAuctionProductController::class, 'generateProductTitleSuggestion'])->name('generate-title-suggestions');
+            Route::post('setup-auto-fill', [AIAuctionProductController::class, 'setupAutoFill'])->name('setup-auto-fill');
+            Route::get('generate-limit-check', [AIAuctionProductController::class, 'generateLimitCheck'])->name('generate-limit-check');
+        });
+    });
+});

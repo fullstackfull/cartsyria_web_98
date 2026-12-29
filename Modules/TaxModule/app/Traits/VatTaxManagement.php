@@ -80,7 +80,7 @@ trait VatTaxManagement
     }
 
 
-    public static function getUpdateTaxData($taxableType, $taxableId, $taxIds = [], $oldTaxIds = []): void
+    public static function getUpdateTaxData($taxableType, $taxableId, $taxIds = [], $oldTaxIds = [], $taxFor = 'tax_for_orders'): void
     {
         if (!getCheckAddonPublishedStatus(moduleName: 'TaxModule')) {
             return;

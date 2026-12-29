@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Modules\AI\app\Http\Requests\AISettingRequest;
+use Modules\AI\app\Http\Requests\AICustomerUsagesLimitRequest;
 use Modules\AI\app\Http\Requests\AIVendorUsagesLimitRequest;
 use Modules\AI\app\Models\AISetting;
 use Modules\AI\app\Models\AISettingLog;
@@ -41,6 +42,12 @@ class AISettingController extends Controller
         ];
 
         return view('ai::admin-views.ai-setting.vendors-usage-limits', compact('AiSetting', 'used'));
+    }
+
+    public function getCustomerUsagesLimitView()
+    {
+        $AiSetting = AISetting::first();
+        return view('ai::admin-views.ai-setting.customers-usage-limits', compact('AiSetting'));
     }
 
 
@@ -99,6 +106,25 @@ class AISettingController extends Controller
         return redirect()->back();
     }
 
+    public function updateCustomerUsagesLimit(AICustomerUsagesLimitRequest $request): RedirectResponse
+    {
+        Cache::forget('active_ai_provider');
+        self::addFirstAISetting();
+
+        try {
+            $AiSetting = AISetting::first();
+            $AiSetting->update([
+                'customer_generate_limit' => $request['customer_generate_limit'] ?? 0,
+                'customer_image_upload_limit' => $request['customer_image_upload_limit'] ?? 0,
+            ]);
+
+            ToastMagic::success(translate('AI_configuration_saved_successfully'));
+        } catch (Exception $exception) {
+            ToastMagic::error(translate('Failed_to_save_AI_configuration'));
+        }
+        return redirect()->back();
+    }
+
 
     public function addFirstAISetting(): void
     {
@@ -110,6 +136,8 @@ class AISettingController extends Controller
                 'organization_id' => '',
                 'image_upload_limit' => 0,
                 'generate_limit' => 0,
+                'customer_generate_limit' => 0,
+                'customer_image_upload_limit' => 0,
                 'status' => 0,
             ]);
         }

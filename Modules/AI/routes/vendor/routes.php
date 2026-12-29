@@ -2,6 +2,7 @@
 
 
 use Illuminate\Support\Facades\Route;
+use Modules\AI\app\Http\Controllers\Vendor\AIAuctionProductController;
 use Modules\AI\app\Http\Controllers\Vendor\AIProductController;
 
 /*
