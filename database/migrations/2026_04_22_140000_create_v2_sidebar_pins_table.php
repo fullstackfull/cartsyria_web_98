@@ -17,7 +17,9 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             // Pin id is either a parent's data-item value (e.g. "orders")
             // or a child marker "child:" + the child's full href.
-            $table->string('pin_id', 512);
+            // 190 chars × 4 bytes (utf8mb4) = 760 bytes; composite index
+            // total = 832 bytes, within MySQL/MariaDB's 1000-byte key limit.
+            $table->string('pin_id', 190);
             $table->timestamps();
 
             $table->unique(['user_type', 'user_id', 'pin_id'], 'v2_sidebar_pins_unique');
