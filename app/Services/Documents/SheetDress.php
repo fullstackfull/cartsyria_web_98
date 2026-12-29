@@ -21,13 +21,13 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
  */
 final class SheetDress
 {
-    private const GREEN = '053522';
-    private const GOLD = 'C9A77E';
-    private const CREAM = 'F7F4EA';
-    public const SAND = 'E9E1CE';
-    private const INK = '16211C';
-    private const QUIET = '5C6A63';
-    private const LINE = 'E4DDCB';
+    private const GREEN = '1D2F43';
+    private const GOLD = 'F5955D';
+    private const CREAM = 'F6F8FD';
+    public const SAND = 'D5DFE9';
+    private const INK = '0D1B2A';
+    private const QUIET = '62676D';
+    private const LINE = 'D7DEE7';
 
     private const NARROWEST = 11;
     private const WIDEST = 44;
