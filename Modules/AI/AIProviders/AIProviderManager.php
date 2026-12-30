@@ -33,6 +33,7 @@ class AIProviderManager
             if ($activeAiProvider->ai_name === $provider->getName()) {
                 $provider->setApiKey($activeAiProvider->api_key);
                 $provider->setOrganization($activeAiProvider->organization_id);
+                $provider->writeWith(model: $activeAiProvider->model, temperature: $activeAiProvider->temperature);
                 return $provider;
             }
         }
@@ -65,7 +66,7 @@ class AIProviderManager
         $aiUsage = new AIUsageManagerService();
         $aiValidator = new AIResponseValidatorService();
         $isAdmin = CurrentAuthUser::isAdmin();
-        $appMode = env('APP_MODE');
+        $appMode = config('app.mode');
         $section = $options['section'] ?? '';
 
         if ($appMode === 'demo') {
@@ -103,6 +104,13 @@ class AIProviderManager
             'blog_seo_section' => 'validateBlogSeoContent',
             'blog_title_suggestion' => 'validateBlogKeyword',
             'generate_blog_title_from_image' => 'validateBlogImageResponse',
+            'auction_title' => 'validateAuctionTitle',
+            'auction_description' => 'validateAuctionDescription',
+            'auction_general_setup' => 'validateAuctionGeneralSetup',
+            'auction_shipping_policy' => 'validateAuctionShippingPolicy',
+            'auction_info' => 'validateAuctionInfo',
+            'auction_seo_section' => 'validateAuctionSeoContent',
+            'auction_setup' => 'validateAuctionSetup',
         ];
 
         if ($section && isset($validatorMap[$section])) {

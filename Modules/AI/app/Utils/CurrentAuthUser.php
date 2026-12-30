@@ -11,8 +11,17 @@ class CurrentAuthUser
         if (request()->has('seller') && request()->seller) {
             return request()->seller->id;
         }
+
+        if (request()->user()) {
+            return request()->user()->id;
+        }
+
         if (Auth::guard('seller')->check()) {
             return Auth::guard('seller')->id();
+        }
+
+        if (Auth::guard('customer')->check()) {
+            return Auth::guard('customer')->id();
         }
 
         if (Auth::guard('admin')->check()) {
@@ -26,12 +35,23 @@ class CurrentAuthUser
         if (request()->has('seller') && request()->seller) {
             return request()->seller;
         }
+
+        if (request()->user()) {
+            return request()->user();
+        }
+
         if (Auth::guard('seller')->check()) {
             return Auth::guard('seller')->user();
         }
-        if (Auth::check()) {
+
+        if (Auth::guard('customer')->check()) {
+            return Auth::guard('customer')->user();
+        }
+
+        if (Auth::guard('admin')->check()) {
             return Auth::guard('admin')->user();
         }
+
         return null;
     }
 
@@ -49,6 +69,11 @@ class CurrentAuthUser
             return Auth::guard('seller')->user();
         }
         return (object)[];
+    }
+
+    public static function isCustomer(): bool
+    {
+        return Auth::guard('customer')->check() || (!request()->has('seller') && (bool) request()->user());
     }
 
 }

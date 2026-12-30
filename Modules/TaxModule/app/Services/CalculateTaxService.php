@@ -26,7 +26,7 @@ class CalculateTaxService
     ): array
     {
         $systemTaxVat = SystemTaxSetup::with('additionalData')
-            ->when($countryCode, fn($query) => $query->where('country_code', $countryCode))
+            ->when($countryCode, fn($query) => $query->where('country_code', $countryCode), fn($query) => $query->ofThePlatform())
             ->where('tax_payer', $taxPayer)
             ->where('is_active', 1)
             ->first();
@@ -109,10 +109,9 @@ class CalculateTaxService
             if ($storeData) {
                 DB::rollBack();
             }
-            return array_merge(self::emptyTaxResult(), [
-                'error' => $th->getMessage(),
-                'line' => $th->getLine(),
-            ]);
+            report($th);
+
+            return array_merge(self::emptyTaxResult(), ['error' => translate('something_went_wrong')]);
         }
     }
 
@@ -180,7 +179,8 @@ class CalculateTaxService
                 $dataType = self::getClassNames($taxType === 'product_wise' ? 'campaign_product' : 'category');
             }
             $dataId = $taxType === 'product_wise' ? $product['id'] : $product['category_id'];
-            $taxVatIds = Taxable::where('taxable_type', $dataType)
+            $taxVatIds = Taxable::where('tax_for', 'tax_for_orders')
+                ->where('taxable_type', $dataType)
                 ->where('taxable_id', $dataId)
                 ->where('system_tax_setup_id', $systemTaxVat->id)
                 ->pluck('tax_id')
@@ -211,7 +211,8 @@ class CalculateTaxService
             foreach ($addonIds as $addon) {
 
                 $addonDataId = $taxType === 'product_wise' ? $addon['addon_id'] : $addon['category_id'];
-                $addonTaxVatIds = Taxable::where('taxable_type', $addonDataType)
+                $addonTaxVatIds = Taxable::where('tax_for', 'tax_for_orders')
+                    ->where('taxable_type', $addonDataType)
                     ->where('taxable_id', $addonDataId)
                     ->where('system_tax_setup_id', $systemTaxVat->id)
                     ->pluck('tax_id')
@@ -273,6 +274,7 @@ class CalculateTaxService
                 $orderTaxData->taxable_type = $data_type;
                 $orderTaxData->store_id = $storeId;
                 $orderTaxData->quantity = $quantity;
+                $orderTaxData->tax_for = 'tax_for_orders';
                 $orderTaxData->save();
                 $orderTaxIds[] = $orderTaxData->id;
             }

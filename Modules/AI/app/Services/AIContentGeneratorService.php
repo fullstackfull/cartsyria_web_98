@@ -4,6 +4,7 @@ namespace Modules\AI\app\Services;
 
 use App\Contracts\Repositories\BusinessSettingRepositoryInterface;
 use App\Traits\FileManagerTrait;
+use App\Utils\StoredFileExtension;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Modules\AI\AIProviders\AIProviderManager;
@@ -13,6 +14,13 @@ use Modules\AI\app\Exceptions\AIProviderException;
 use Modules\AI\app\Exceptions\ImageValidationException;
 use Modules\AI\app\Exceptions\UsageLimitException;
 use Modules\AI\app\Exceptions\ValidationException;
+use Modules\AI\app\PromptTemplates\Auction\AuctionDescriptionTemplate;
+use Modules\AI\app\PromptTemplates\Auction\AuctionGeneralSetupTemplate;
+use Modules\AI\app\PromptTemplates\Auction\AuctionInfoTemplate;
+use Modules\AI\app\PromptTemplates\Auction\AuctionSeoSectionTemplate;
+use Modules\AI\app\PromptTemplates\Auction\AuctionShippingPolicyTemplate;
+use Modules\AI\app\PromptTemplates\Auction\AuctionSetupTemplate;
+use Modules\AI\app\PromptTemplates\Auction\AuctionTitleTemplate;
 use Modules\AI\app\PromptTemplates\Blog\BlogSeoSectionTemplate;
 use Modules\AI\app\PromptTemplates\Blog\DescriptionTemplate;
 use Modules\AI\app\PromptTemplates\Blog\GenerateBlogTitleFromImageTemplate;
@@ -56,7 +64,14 @@ class AIContentGeneratorService
             'blog_title_suggestion' => TitleSuggestionTemplate::class,
             'blog_seo_section' => BlogSeoSectionTemplate::class,
             'generate_blog_title_from_image' => GenerateBlogTitleFromImageTemplate::class
-
+            ,
+            'auction_title' => AuctionTitleTemplate::class,
+            'auction_description' => AuctionDescriptionTemplate::class,
+            'auction_general_setup' => AuctionGeneralSetupTemplate::class,
+            'auction_shipping_policy' => AuctionShippingPolicyTemplate::class,
+            'auction_info' => AuctionInfoTemplate::class,
+            'auction_seo_section' => AuctionSeoSectionTemplate::class,
+            'auction_setup' => AuctionSetupTemplate::class,
         ];
         foreach ($templateClasses as $type => $class) {
             if (class_exists($class)) {
@@ -83,6 +98,11 @@ class AIContentGeneratorService
         return $this->getAiImagePath($image, 'product');
     }
 
+    public function getAuctionImagePath($image): array
+    {
+        return $this->getAiImagePath($image, 'auction');
+    }
+
     public function getBlogImagePath($image): array
     {
         return $this->getAiImagePath($image, 'blog');
@@ -100,7 +120,7 @@ class AIContentGeneratorService
     public function getAiImagePath($image, string $type): array
     {
         $storageConnectionType = getWebConfig(name: 'storage_connection_type') ?? 'public';
-        $extension = $image->getClientOriginalExtension();
+        $extension = StoredFileExtension::of(clientExtension: $image->getClientOriginalExtension(), file: $image);
 
         if ($storageConnectionType === 'public') {
             $dir = "{$type}/ai_{$type}_image/";

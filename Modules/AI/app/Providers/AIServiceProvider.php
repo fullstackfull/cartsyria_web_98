@@ -4,6 +4,8 @@ namespace Modules\AI\app\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Modules\AI\app\Contracts\AuctionAIContract;
+use Modules\AI\app\Services\Auction\AuctionAIContentService;
 
 class AIServiceProvider extends ServiceProvider
 {
@@ -30,6 +32,7 @@ class AIServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->bind(AuctionAIContract::class, AuctionAIContentService::class);
     }
 
     /**

@@ -71,7 +71,7 @@ class AIResponseValidatorService
     /**
      * @throws ValidationException
      */
-    public function validateProductKeyword(string $response, ?string $context = null): void
+    public function validateProductKeyword(string $response, string|array|null $context = null): void
     {
         if ($this->isInvalidProductKeyword($response, $context)) {
             throw new ValidationException('The provided input is not valid for generating a product title. Please provide a meaningful keyword.');
@@ -137,6 +137,77 @@ class AIResponseValidatorService
             throw new ImageValidationException('The uploaded image is not valid for generating blog content. Please provide a meaningful image.');
         }
     }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionTitle(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductTitle($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating an auction title. Please provide a meaningful auction item name.');
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionDescription(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductDescription($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating an auction description. Please provide a meaningful auction item name.');
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionSeoContent(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductTitle($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating auction SEO information. Please provide meaningful auction item data.');
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionGeneralSetup(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductTitle($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating auction general setup. Please provide meaningful auction item data.');
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionShippingPolicy(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductTitle($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating auction shipping and policy data. Please provide meaningful auction item data.');
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionInfo(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductTitle($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating auction information. Please provide meaningful auction item data.');
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validateAuctionSetup(string $response, ?string $context = null): void
+    {
+        if ($this->isInvalidProductTitle($response, $context)) {
+            throw new ValidationException('The provided input is not valid for generating auction setup suggestions. Please provide meaningful auction item data.');
+        }
+    }
+
     private function isInvalidProductTitle(string $response, ?string $context = null): bool
     {
         return $this->phraseCheck($response, $context);
@@ -147,9 +218,9 @@ class AIResponseValidatorService
         return $this->phraseCheck($response, $context);
     }
 
-    private function isInvalidProductKeyword(string $response, ?string $context = null): bool
+    private function isInvalidProductKeyword(string $response, string|array|null $context = null): bool
     {
-        return $this->phraseCheck($response, $context);
+        return $this->phraseCheck($response, is_array($context) ? implode(', ', $context) : $context);
     }
 
     private function isInvalidImageResponse(string $response): bool
