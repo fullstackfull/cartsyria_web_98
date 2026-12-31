@@ -3,7 +3,7 @@
 Written by `php docs/gcc/tools/build_environment_register.php`, not by hand. Every name the shop reads, by the file that reads it: what it is for and what counts without it stand there.
 A name without a mark has no line in `.env.example`: the shop runs without it.
 
-541 names, 225 of them in the example file.
+541 names, 224 of them in the example file.
 
 ## `config/address.php`
 
@@ -65,7 +65,7 @@ A name without a mark has no line in `.env.example`: the shop runs without it.
 - `AWS_DEFAULT_REGION` (in the example file)
 - `AWS_SECRET_ACCESS_KEY` (in the example file)
 - `CACHE_DRIVER` (in the example file)
-- `CACHE_LIMITER_DRIVER` (in the example file)
+- `CACHE_LIMITER_DRIVER`
 - `CACHE_PREFIX`
 - `DYNAMODB_CACHE_TABLE`
 - `DYNAMODB_ENDPOINT`
@@ -735,9 +735,5 @@ A name without a mark has no line in `.env.example`: the shop runs without it.
 - `APP_ENV` (in the example file)
 
 ## `bootstrap/app.php`
-
-- `DOMAIN_POINTED_DIRECTORY`
-
-## `bootstrap/backup/app.php`
 
 - `DOMAIN_POINTED_DIRECTORY`
